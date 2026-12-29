@@ -84,6 +84,16 @@ class HttpHeadersTest {
     }
 
     @Test
+    void nullAndEmptyHeaderNamesUseTheSameEntry() {
+        httpHeaders.add(null, asList("HTTP/1.1 200 OK"));
+        httpHeaders.add("", "second value");
+
+        assertEquals(2, httpHeaders.size());
+        assertSame(httpHeaders.get(""), httpHeaders.get((String) null));
+        assertEquals(asList("HTTP/1.1 200 OK", "second value"), httpHeaders.get("").getValues());
+    }
+
+    @Test
     void getOnEmptyHeaders() {
         httpHeaders.clear();
         assertNull(httpHeaders.get("Accept"));

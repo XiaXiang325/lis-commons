@@ -25,7 +25,10 @@ class HttpHeaderTest {
 
     @Test
     void nullHeaderName() {
-        assertThrows(IllegalArgumentException.class, () -> new HttpHeader(null, asList("text/plain", "text/html")));
+        HttpHeader status = new HttpHeader(null, asList("HTTP/1.1 200 OK"));
+
+        assertEquals("", status.getName());
+        assertEquals(new HttpHeader("", "HTTP/1.1 200 OK"), status);
     }
 
 

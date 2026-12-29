@@ -20,10 +20,6 @@ public class HttpHeader {
     }
 
     public HttpHeader(String name, List<String> values) {
-        if (name == null) {
-            throw new IllegalArgumentException("name must not be null.");
-        }
-
         this.name = normalizedName(name);
 
         if (values == null) {
@@ -51,7 +47,8 @@ public class HttpHeader {
     }
 
     static String normalizedName(String headerName) {
-        return headerName == null ? null : headerName.trim();
+        // HttpURLConnection exposes the status line under a null key.
+        return headerName == null ? "" : headerName.trim();
     }
 
     public String getName() {
